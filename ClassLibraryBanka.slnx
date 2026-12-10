@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="ClassLibraryBanka/ClassLibraryBanka.csproj" />
+  <Project Path="ConsoleBanka/ConsoleBanka.csproj" Id="7e7e0e9e-3021-4ca8-80d0-23856fc0346b" />
 </Solution>
