@@ -32,13 +32,30 @@ namespace ConsoleBanka
             Ucet u3 = new SporiciUcet("33333/1234", "Marie", 4000, 2.2);
             ucty.Add(u2);
             ucty.Add(u3);
-
+            Console.WriteLine("\n \n");
             foreach (var item in ucty)
             {
                 Console.WriteLine(item);
-                Console.WriteLine();
             }
+            Console.WriteLine("\n \n");
 
+            ucty[0].Vlozit(1000);
+            Console.WriteLine("Po vlozeni");
+            Console.WriteLine(ucty[0]);
+            Console.WriteLine("Po vyberech");
+            Console.WriteLine(ucty[0].Vybrat(500));
+            Console.WriteLine(ucty[1].Vybrat(500));
+            Console.WriteLine(ucty[2].Vybrat(500));
+            Console.WriteLine("Pripsani uroku");
+            Console.WriteLine(ucty[0].PripsatUrok());
+            Console.WriteLine(ucty[1].PripsatUrok());
+            Console.WriteLine(ucty[2].PripsatUrok());
+
+            Console.WriteLine("\n \n");
+            foreach (var item in ucty)
+            {
+                Console.WriteLine(item);
+            }
         }
     }
 }

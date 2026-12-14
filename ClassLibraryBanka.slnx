@@ -1,4 +1,5 @@
 <Solution>
-  <Project Path="ConsoleBanka/ConsoleBanka.csproj" Id="7e7e0e9e-3021-4ca8-80d0-23856fc0346b" />
   <Project Path="ClassLibraryBanka/ClassLibraryBanka.csproj" />
+  <Project Path="ConsoleBanka/ConsoleBanka.csproj" Id="7e7e0e9e-3021-4ca8-80d0-23856fc0346b" />
+  <Project Path="WinFormsBanka/WinFormsBanka.csproj" Id="3bde0f9c-e95e-4184-9db9-5e4cb3fd3784" />
 </Solution>
