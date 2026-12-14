@@ -37,7 +37,7 @@ namespace ClassLibraryBanka
         }
         public override string ToString()
         {
-            return $"Kontokorentni ucet [{VratCisloUctuCele()}, majitel: {this.majitel}, zustatek: {this.zustatek} Kc, limit: {this.limit}]";
+            return $"Kontokorentni ucet [{VratCisloUctuCele()}, majitel: {this.majitel}, zustatek: {this.zustatek} Kc, limit: {this.limit} Kc]";
         }
     }
 }
