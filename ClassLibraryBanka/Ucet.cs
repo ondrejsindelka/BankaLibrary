@@ -28,13 +28,19 @@ namespace ClassLibraryBanka
         }
         public string Vlozit(double vkladanaCastka)
         {
+            if (vkladanaCastka <= 0)
+                return "Vkladana castka musi byt vetsi nez 0";
+
             this.zustatek += vkladanaCastka;
 
             return $"Vlozeno: {vkladanaCastka} \nnovy zustatek: {this.zustatek}";
         }
         public virtual string Vybrat(double vybranaCastka)
         {
-            if (this.zustatek >= vybranaCastka)
+            if (vybranaCastka <= 0)
+                return "Vybirana castka musi byt vetsi nez 0";
+
+            if (this.zustatek < vybranaCastka)
                 return "Tolik penez vybrat nemuzete";
 
             this.zustatek -= vybranaCastka;

@@ -1,4 +1,5 @@
-﻿using ClassLibraryBanka;
+﻿using System.Globalization;
+using ClassLibraryBanka;
 
 namespace ConsoleBanka
 {
@@ -7,27 +8,21 @@ namespace ConsoleBanka
         static void Main(string[] args)
         {
             List<Ucet> ucty = new List<Ucet>();
-            try
-            {
-                Console.WriteLine("ZADANI BEZNEHO UCTU");
-                Console.WriteLine("Zadej cislo uctu: ");
-                string cislo = Console.ReadLine();
 
-                Console.WriteLine("Zadej jmeno majitele");
-                string majitel = Console.ReadLine();
+            Console.WriteLine("ZADANI BEZNEHO UCTU");
+            Console.WriteLine("Zadej cislo uctu: ");
+            string cislo = Console.ReadLine() ?? "";
 
-                Console.WriteLine("Zadejte zustatek uctu");
-                double zustatek = double.Parse(Console.ReadLine());
+            Console.WriteLine("Zadej jmeno majitele");
+            string majitel = Console.ReadLine() ?? "";
 
-                Ucet u1 = new Ucet(cislo, majitel, zustatek);
-                ucty.Add(u1);
-            }
-            catch (Exception){
-                Console.WriteLine("Chyba pri vytvoreni ucet");
-                return;
-            }
-            Ucet u2 = new KontokorentniUcet("22222/1234", "Jana", 12500, 2000);
-            Ucet u3 = new SporiciUcet("33333/1234", "Marie", 4000, 2.2);
+            double zustatek = NactiCislo("Zadejte zustatek uctu");
+
+            Ucet u1 = new Ucet(cislo, majitel, zustatek);
+            ucty.Add(u1);
+
+            Ucet u2 = new KontokorentniUcet("22222", "Jana", 12500, 2000);
+            Ucet u3 = new SporiciUcet("33333", "Marie", 4000, 2.2);
             ucty.Add(u2);
             ucty.Add(u3);
 
@@ -37,6 +32,20 @@ namespace ConsoleBanka
                 Console.WriteLine();
             }
 
+        }
+
+        static double NactiCislo(string vyzva)
+        {
+            while (true)
+            {
+                Console.WriteLine(vyzva);
+                string vstup = (Console.ReadLine() ?? "").Replace(',', '.');
+
+                if (double.TryParse(vstup, NumberStyles.Float, CultureInfo.InvariantCulture, out double cislo))
+                    return cislo;
+
+                Console.WriteLine("Neplatne cislo, zkus to znovu.");
+            }
         }
     }
 }

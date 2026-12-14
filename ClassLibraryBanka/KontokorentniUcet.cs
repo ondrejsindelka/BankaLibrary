@@ -21,6 +21,9 @@ namespace ClassLibraryBanka
         }
         public override string Vybrat(double vybranaCastka)
         {
+            if (vybranaCastka <= 0)
+                return "Vybirana castka musi byt vetsi nez 0";
+
             if((zustatek - vybranaCastka )>= -this.limit)
             {
                 //LIMIT napr 500
